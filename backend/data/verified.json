@@ -1,0 +1,81 @@
+[
+  {
+    "id": 1747574936803,
+    "name": "Ushar Singh",
+    "role": "civil",
+    "email": "UsharSingh05@gmail.com",
+    "phone": "9999955555",
+    "charges": "100000",
+    "photo": "/uploads/1747574936781-Screenshot 2025-05-18 185848.png",
+    "documents": [
+      "/uploads/1747574936798-Screenshot 2024-03-31 183806.png"
+    ],
+    "verified": true
+  },
+  {
+    "id": 1749099222820,
+    "name": "K. Vignesh",
+    "role": "electrical",
+    "email": "k.vignesh.818@gmail.com",
+    "phone": "100",
+    "charges": "10000000",
+    "photo": "/uploads/1749099222791-Screenshot 2025-06-05 101645.png",
+    "documents": [
+      "/uploads/1749099222809-Screenshot 2024-03-17 182648.png"
+    ],
+    "verified": true
+  },
+  {
+    "id": 1749111594750,
+    "name": "Rishi Reddy",
+    "role": "plumbing",
+    "email": "rishlireddy@gmail.com",
+    "phone": "06969696969",
+    "charges": "1000000",
+    "photo": "/uploads/1749111594744-Screenshot 2024-06-10 213126.png",
+    "documents": [
+      "/uploads/1749111594746-Screenshot 2024-03-17 183558.png"
+    ],
+    "verified": true
+  },
+
+  {
+    "id": 1749112404553,
+    "name": "Srinath sri",
+    "role": "electrical",
+    "email": "Srinathsri19378@gmail.com",
+    "phone": "1212344",
+    "charges": "10003",
+    "photo": "/uploads/1749112404552-1.jpg",
+    "documents": [
+      "/uploads/1749112404552-2.jpeg"
+    ],
+    "verified": true
+  },
+  {
+    "id": 1749112445510,
+    "name": "Karthik Lonavla",
+    "role": "civil",
+    "email": "Lonavla19776@gmail.com",
+    "phone": "9440444088",
+    "charges": "1000323",
+    "photo": "/uploads/1749112445508-5.jpeg",
+    "documents": [
+      "/uploads/1749112445508-4.jpeg"
+    ],
+    "verified": true
+  },
+  {
+    "id": 1749112489647,
+    "name": "Lilly Gundhant",
+    "role": "plumbing",
+    "email": "LillyGundhant@gmail.com",
+    "phone": "944043088",
+    "charges": "1000323",
+    "photo": "/uploads/1749112489645-4.jpeg",
+    "documents": [
+      "/uploads/1749112489645-1.jpg"
+    ],
+    "verified": true
+  }
+]

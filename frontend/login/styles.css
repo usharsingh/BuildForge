@@ -1,0 +1,57 @@
+body {
+    font-family: 'Roboto', sans-serif;
+  }
+
+  .container {
+    display: flex;
+    width: 800px;
+    height: 500px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+    position: relative;
+  }
+
+  .welcome-section {
+    background: black;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    padding: 40px;
+    text-align: center;
+  }
+
+  .form-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    transition: all 0.5s ease;
+    opacity: 1;
+  }
+
+  .form-section.fade {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  .transition-text {
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+  }
+
+  .hidden-text {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  .visible-text {
+    opacity: 1;
+    transform: translateY(0);
+  }
+

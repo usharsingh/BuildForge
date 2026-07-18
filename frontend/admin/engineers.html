@@ -1,0 +1,59 @@
+<!-- admin/engineers.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineers Approval</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Engineers Approval</h1>
+    <div id="engineers-list"></div>
+  </div>
+
+  <script>
+    // Fetch and display engineers
+    async function fetchEngineers() {
+      const response = await fetch('/api/engineers');
+      const engineers = await response.json();
+      const engineersList = document.getElementById('engineers-list');
+
+      engineersList.innerHTML = '';
+      engineers.forEach((engineer) => {
+        const engineerDiv = document.createElement('div');
+        engineerDiv.classList.add('engineer-item');
+        engineerDiv.innerHTML = `
+          <h2>${engineer.name}</h2>
+          <p>Email: ${engineer.email}</p>
+          <p>Status: ${engineer.status}</p>
+          <button onclick="approveEngineer('${engineer.id}')">Approve</button>
+          <button onclick="rejectEngineer('${engineer.id}')">Reject</button>
+        `;
+        engineersList.appendChild(engineerDiv);
+      });
+    }
+
+    // Approve engineer
+    async function approveEngineer(engineerId) {
+      await fetch(`/api/approve/${engineerId}`, {
+        method: 'POST',
+      });
+      fetchEngineers();
+    }
+
+    // Reject engineer
+    async function rejectEngineer(engineerId) {
+      await fetch(`/api/reject/${engineerId}`, {
+        method: 'POST',
+      });
+      fetchEngineers();
+    }
+
+    // Initialize engineers list on page load
+    window.onload = fetchEngineers;
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Star Rating</title>
+<style>
+.rating {
+  display: inline-block;
+  unicode-bidi: bidi-isolate;
+  direction: rtl;
+  font-size: 24px; /* Adjust size as needed */
+}
+
+.rating > label {
+  color: #ccc; /* Unselected star color */
+  cursor: pointer;
+  position: relative; /* Needed for outline positioning */
+}
+
+.rating > label:before {
+  content: "\2605"; /* Star character */
+  position: relative;
+  opacity: 0;
+  transition: 0.25s all ease;
+}
+
+/* Add outline */
+.rating > label:before {
+    -webkit-text-stroke: 1px #888; /* Outline color and thickness - adjust as needed */
+    text-stroke: 1px #888;
+}
+
+
+.rating > label:hover:before,
+.rating > label:hover ~ label:before {
+  opacity: 1;
+  color: gold; /* Hover color */
+    -webkit-text-stroke: 1px gold; /* Outline color and thickness - adjust as needed */
+    text-stroke: 1px gold;
+}
+
+.rating > input:checked + label:before,
+.rating > input:checked ~ label:before {
+  opacity: 1;
+  color: gold; /* Selected color */
+    -webkit-text-stroke: 1px gold; /* Outline color and thickness - adjust as needed */
+    text-stroke: 1px gold;
+}
+
+/* Hide the radio inputs */
+.rating > input {
+  display: none;
+}
+
+/* Optional: Add some spacing between the stars */
+.rating > label {
+    margin: 0 5px; /* Adjust spacing as needed */
+}
+</style>
+</head>
+<body>
+
+<h1>Star Rating</h1>
+
+<div class="rating">
+  <input type="radio" id="star5" name="rating" value="5" /><label for="star5"></label>
+  <input type="radio" id="star4" name="rating" value="4" /><label for="star4"></label>
+  <input type="radio" id="star3" name="rating" value="3" /><label for="star3"></label>
+  <input type="radio" id="star2" name="rating" value="2" /><label for="star2"></label>
+  <input type="radio" id="star1" name="rating" value="1" /><label for="star1"></label>
+</div>
+
+<p>Selected rating: <span id="selectedRating">0</span></p>
+
+<script>
+const ratingInputs = document.querySelectorAll('.rating input');
+const selectedRating = document.getElementById('selectedRating');
+
+ratingInputs.forEach(input => {
+  input.addEventListener('change', () => {
+    selectedRating.textContent = input.value;
+  });
+});
+</script>
+
+</body>
+</html>

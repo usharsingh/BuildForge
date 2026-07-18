@@ -1,0 +1,52 @@
+<?php
+session_start();
+
+// Database credentials
+$servername = "localhost:4306";
+$username = "root";
+$password = "";
+$dbname = "buildforge";
+
+// Create connection
+$conn = new mysqli($servername, $username, $password, $dbname);
+if ($conn->connect_error) die("Connection failed: " . $conn->connect_error);
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $email = trim($_POST["email"]);
+    $password = $_POST["password"];
+
+    if (empty($email) || empty($password)) {
+        echo "Please fill in all fields.";
+        exit;
+    }
+
+    $stmt = $conn->prepare("SELECT id, name, password FROM customer WHERE email = ?");
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+    if ($result->num_rows === 1) {
+        $user = $result->fetch_assoc();
+
+        if (password_verify($password, $user['password'])) {
+            $_SESSION['user_id'] = $user['id'];
+            $_SESSION['name'] = $user['name'];
+            $_SESSION['email'] = $email;
+
+            // Set cookie for displaying name in header (optional)
+            setcookie("user_email", $email, time() + (86400 * 30), "/");
+            setcookie("user_name", $user['name'], time() + (86400 * 30), "/");
+
+            header("Location: ../index.php");
+            exit;
+        } else {
+            echo "Incorrect password.";
+        }
+    } else {
+        echo "No user found with that email.";
+    }
+
+    $stmt->close();
+}
+$conn->close();
+?>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us – Build Forge Support</title>
+    <link rel="stylesheet" href="">
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.contact-container {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    width: 90%;
+    background-image: url("build.jpg" );
+    opacity: 0.8;
+    background-repeat: no-repeat;
+}
+
+.contact-form h1 {
+    font-size: 26px;
+    color: #0a0a0a;
+    margin-bottom: 10px;
+}
+
+.contact-form p {
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: #252020;
+}
+
+label {
+    display: block;
+    margin: 15px 0 5px;
+    color: #171515;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background-color: #0057b7;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #003f8a;
+}
+
+.contact-info {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #fd0303;
+}
+
+.contact-info a {
+    color: #0057b7;
+    text-decoration: none;
+}
+
+.contact-info a:hover {
+    text-decoration: underline;
+}
+    </style>
+</head>
+<body>
+    <div class="contact-container">
+        <div class="contact-form">
+            <h1>Contact Build Forge Support</h1>
+            <p>Facing issues with a build? Ran into an error? Our engineering team is ready to assist!</p>
+
+            <form action="#" method="post">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="issue">Issue Type:</label>
+                <select id="issue" name="issue" required>
+                    <option value="">Select an Issue</option>
+                    <option value="build">Build Failure</option>
+                    <option value="deployment">Deployment Error</option>
+                    <option value="compilation">Compilation Problem</option>
+                    <option value="crash">System Crash</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <label for="description">Describe the Problem:</label>
+                <textarea id="description" name="description" rows="5" required></textarea>
+
+                <label for="file">Attach Log Files / Screenshots:</label>
+                <input type="file" id="file" name="file">
+
+                <button type="submit">Submit</button>
+            </form>
+
+            <div class="contact-info" 
+            style="color: brown;">
+                <p><strong>Need Immediate Help?</strong></p>
+                <p>Email: <a href="mailto:support@buildforge.com">support@buildforge.com</a></p>
+                <p>Phone: +91 9951879791</p>
+                <p>Support Hours: Mon–Fri, 9:00 AM – 6:00 PM (PST)</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

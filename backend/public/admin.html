@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin — Verify Engineers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f6f8;
+      padding: 30px;
+      margin: 0;
+    }
+
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    thead {
+      background-color: #2c3e50;
+      color: white;
+    }
+
+    th, td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+      vertical-align: middle;
+    }
+
+    img {
+      max-width: 60px;
+      max-height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    button {
+      padding: 6px 12px;
+      font-size: 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-right: 5px;
+      transition: background-color 0.2s ease;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    button:first-child {
+      background-color: #2ecc71;
+      color: white;
+    }
+
+    button:last-child {
+      background-color: #e74c3c;
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      tr {
+        margin-bottom: 20px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        background-color: white;
+        padding: 15px;
+      }
+
+      th {
+        display: none;
+      }
+
+      td {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+      }
+
+      td:before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Pending Engineer Approvals</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Photo</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="tbl"></tbody>
+  </table>
+
+  <script>
+    async function load() {
+      const res = await fetch('/api/admin/pending');
+      const list = await res.json();
+      const tbody = document.getElementById('tbl');
+      tbody.innerHTML = '';
+      list.forEach(e => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td data-label="Name">${e.name}</td>
+          <td data-label="Role">${e.role}</td>
+          <td data-label="Email">${e.email || ''}</td>
+          <td data-label="Phone">${e.phone || ''}</td>
+          <td data-label="Photo"><img src="${e.photo}" onerror="this.remove()"></td>
+          <td data-label="Actions">
+            <button onclick="act('verify', ${e.id})">Verify</button>
+            <button onclick="act('reject', ${e.id})">Reject</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function act(action, id) {
+      const url = `/api/admin/${action}/${id}`;
+      const res = await fetch(url, { method: 'POST' });
+      if (!res.ok) alert('Error!');
+      else load();
+    }
+
+    load();
+  </script>
+</body>
+</html>

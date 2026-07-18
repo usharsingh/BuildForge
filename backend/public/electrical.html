@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electrical Engineering Services | BuildForge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --accent: #fbbf24;
+      --dark: #0f172a;
+      --light: #f8fafc;
+      --gray: #64748b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background-color: var(--dark);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    nav a {
+      margin-left: 25px;
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .services-hero {
+      background: linear-gradient(to right, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), url('highvoltage-power-lines-sunsethigh-voltage-260nw-1230224197.webp') center/cover no-repeat;;
+      height: 50vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+    }
+
+    .services-hero h1 {
+      font-size: 2.5rem;
+    }
+
+    section {
+      padding: 60px 40px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 2rem;
+      color: var(--primary);
+    }
+
+    .search-container {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .search-input {
+      padding: 8px 15px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 2px solid var(--primary);
+      outline: none;
+      width: 200px;
+      transition: width 0.4s ease;
+    }
+
+    .search-input:focus {
+      width: 250px;
+    }
+
+    .search-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .search-btn:hover {
+      background-color: var(--accent);
+    }
+
+    .profile-section-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .sort-wrapper {
+      width: 25%;
+      padding: 20px;
+    }
+
+    .sort-wrapper select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--gray);
+      background-color: white;
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    .profile-wrapper {
+      width: 70%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .profile-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .profile-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .profile-photo {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+      margin-right: 20px;
+    }
+
+    .profile-info {
+      flex: 1;
+    }
+
+    .profile-name {
+      font-size: 1.8rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .profile-contact p,
+    .profile-description {
+      color: var(--gray);
+      margin-top: 5px;
+    }
+
+    .star-rating {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: #ffbb33;
+    }
+
+    .profile-charges {
+      text-align: right;
+    }
+
+    .charges-title {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .charges-amount {
+      font-size: 1.2rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-top: 5px;
+    }
+
+    footer {
+      background: var(--dark);
+      color: var(--gray);
+      text-align: center;
+      padding: 20px 10px;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/frontend/index.html" class="logo">BuildForge</a>
+    <nav>
+      <a href="/frontend/index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="services-hero">
+    <div>
+      <h1>Electrical Engineering Expertise</h1>
+      <p>Reliable and professional electrical solutions</p>
+    </div>
+  </section>
+
+  <section class="search-container">
+    <h2 class="section-title">Looking for Specific Services?</h2>
+    <input type="text" class="search-input" placeholder="Search services..." />
+    <button class="search-btn">🔍</button>
+  </section>
+
+  <section>
+    <h2 class="section-title">Meet Our Experts</h2>
+    <div class="profile-section-wrapper">
+      <div class="sort-wrapper">
+        <label for="sort">Sort by:</label>
+        <select id="sort">
+          <option value="name">Name</option>
+          <option value="rating">Rating</option>
+          <option value="role">Role</option>
+        </select>
+      </div>
+
+      <div class="profile-wrapper" id="electricalContainer"></div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 BuildForge. All rights reserved.
+  </footer>
+
+  <script>
+    fetch('/api/verified')
+      .then(res => res.json())
+      .then(data => {
+        const electricalEngineers = data.filter(e => e.role === 'electrical');
+        const container = document.getElementById('electricalContainer');
+
+        electricalEngineers.forEach(e => {
+          const profile = document.createElement('div');
+          profile.className = 'profile-container';
+
+          profile.innerHTML = `
+            <img src="${e.photo}" alt="${e.name}" class="profile-photo" />
+            <div class="profile-info">
+              <h3 class="profile-name">${e.name}</h3>
+              <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">${e.role}</span>
+              <p class="profile-description">${e.description || 'Experienced electrical engineer.'}</p>
+              <div class="profile-contact">
+                <p>📞 Phone: ${e.phone}</p>
+                <p>✉️ Email: ${e.email}</p>
+              </div>
+              <div class="star-rating">
+                <span>⭐⭐⭐⭐⭐</span><span>(${e.rating || '4.5'})</span>
+              </div>
+            </div>
+            <div class="profile-charges">
+              <h4 class="charges-title">Charges:</h4>
+              <p class="charges-amount">${e.charges || '$100/hr'}</p>
+            </div>
+          `;
+
+          container.appendChild(profile);
+        });
+      })
+      .catch(err => console.error('Error loading electrical engineers:', err));
+  </script>
+</body>
+</html>

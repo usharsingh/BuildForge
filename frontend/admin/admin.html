@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin — Verify Engineers</title>
+  <style>
+    table { width:100%; border-collapse: collapse; }
+    th, td { border:1px solid #ccc; padding:8px; text-align:left; }
+    img { max-width:60px; max-height:60px; }
+    button { margin-right:4px; }
+  </style>
+</head>
+<body>
+  <h1>Pending Engineers</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th><th>Role</th><th>Email</th><th>Phone</th><th>Photo</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="tbl"></tbody>
+  </table>
+
+  <script>
+    async function load() {
+      const res = await fetch('/api/admin/pending');
+      const list = await res.json();
+      const tbody = document.getElementById('tbl');
+      tbody.innerHTML = '';
+      list.forEach(e => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${e.name}</td>
+          <td>${e.role}</td>
+          <td>${e.email||''}</td>
+          <td>${e.phone||''}</td>
+          <td><img src="${e.photo}" onerror="this.remove()"></td>
+          <td>
+            <button onclick="act('verify', ${e.id})">✅</button>
+            <button onclick="act('reject', ${e.id})">❌</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function act(action, id) {
+      const url = `/api/admin/${action}/${id}`;
+      const res = await fetch(url, { method: 'POST' });
+      if (!res.ok) alert('Error!');
+      else load();
+    }
+
+    load();
+  </script>
+</body>
+</html>
